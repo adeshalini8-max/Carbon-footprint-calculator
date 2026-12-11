@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kitna Jal Rahi Hai Duniya? India Carbon Footprint Calculator</title>
+<meta name="claude:search" content="An India-specific carbon footprint calculator with a live climate clock counting down to the 1.5°C carbon budget. Shows major Indian climate disasters, the Nov 2025 Delhi clean-air protest, and what selected leaders (Modi, Rekha Gupta, Bhupender Yadav, Xi, Trump, von der Leyen) have pledged versus what the Climate Clock asks, then lets you calculate your yearly CO2 from commute, AC, food, flights and shopping, and get a shareable Instagram-style result card. Black background with a neon green accent and big condensed type, inspired by Climate Clock.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+<section class="hero">
+  <svg class="scene" viewBox="0 0 1000 300" aria-hidden="true"><defs><radialGradient id="sg" cx="50%" cy="100%" r="65%"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs><rect width="1000" height="300" fill="url(#sg)"/><path fill="#000" d="M0 300V230h40v-40h30v40h30v-70h40v70h50v-50h30v50h40v-90h36v90h44v-60h40v60h30v-30h30v30h50v-80h40v80h40v-40h30v40h40v-70h36v70h44v-50h40v50h40v-30h30v30h80V300z"/></svg>
+  <h1>Kitna <span class="grad">jal</span> rahi hai duniya?</h1>
+  <div class="tag">#ActInTime</div>
+  <p>India ka apna carbon footprint calculator. 2 minute mein jaano tumhara number, aur kitna time bacha hai.</p>
+  <div class="clock" role="timer" aria-label="Time left in the 1.5 degree carbon budget">
+    <div class="lbl">🕰️ Climate Clock: 1.5°C carbon budget khatam hone mein</div>
+    <div class="cells"><div class="cell"><b id="cy">0</b><span>saal</span></div><div class="cell"><b id="cd">0</b><span>din</span></div><div class="cell"><b id="ch">0</b><span>ghante</span></div><div class="cell"><b id="cm">0</b><span>min</span></div><div class="cell"><b id="cs">0</b><span>sec</span></div></div>
+    <small>Approx. deadline: July 2029, based on <a href="https://climateclock.world" target="_blank" rel="noopener">climateclock.world</a></small>
+  </div><br>
+  <a class="btn" href="#calc">Mera number nikaalo</a>
+</section>
+
+<section class="lifelines" id="lifelines">
+  <h2>India ki <span class="grad">lifelines</span></h2>
+  <p class="sub">Climate Clock ki tarah India ka asli data. Kisi bhi card par click karo, pehle aur abhi ka graph dikhega.</p>
+  <div class="lgrid">
+    <button class="lf" data-k="co2"><span class="ic">🏭</span><b id="live">0</b><span>tonnes CO₂ is saal ab tak</span><small>~100 tonnes har second (2024 ke rate par)</small><em>Graph dekho</em></button>
+    <button class="lf" data-k="women"><span class="ic">👩‍💼</span><b>41.7%</b><span>mahilaayein workforce mein</span><small>2017-18: 23.3% → 2023-24: 41.7%</small><em>Graph dekho</em></button>
+    <button class="lf" data-k="water"><span class="ic">💧</span><b>1,486 m³</b><span>paani per person per saal</span><small>1951: 5,177 → 2021: 1,486</small><em>Graph dekho</em></button>
+    <button class="lf" data-k="power"><span class="ic">⚡</span><b>54%+</b><span>bijli capacity non-fossil</span><small>Mar 2014: 32.5% → Jul 2026: 54%+</small><em>Graph dekho</em></button>
+  </div>
+  <p class="note">CO₂ counter ek estimate hai. Sources neeche "Sources & credits" mein.</p>
+</section>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">✕</button><h3 id="dt"></h3><p class="mv" id="dm"></p><div id="dc"></div><p id="dn"></p><p id="ds"></p></dialog>
+
+<section class="split">
+  <div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Scorching sun over cracked earth"><rect width="400" height="300" fill="#2a0d05"/><circle cx="270" cy="110" r="105" fill="#ff6a1a" opacity=".25"/><circle cx="270" cy="110" r="70" fill="#ff6a1a"/><path fill="#120603" d="M0 220h400v80H0z"/><path d="M40 300l30-60 20 30 30-50M200 300l-10-50 30-20M320 300l20-40 30 10" stroke="#ff6a1a" stroke-width="3" fill="none"/></svg></div>
+  <div><h2>Climate emergency hai</h2><p class="sub">Scientists ke hisaab se civilization ko fossil fuels se hataane ke liye bas kuch saal bache hain. India heat, floods aur zehreeli hawa already jhel raha hai.</p><a class="btn ghost" href="#events">India ke crises dekho</a></div>
+</section>
+
+<section id="events">
+  <h2>Ye future nahi, <span class="grad">aaj</span> hai.</h2>
+  <p class="sub">India mein climate crisis already hit kar chuka hai. Ye kuch bade moments swipe karke dekho.</p>
+  <div class="strip" tabindex="0" aria-label="India climate events, scroll sideways">
+    <article class="ev e1" style="--img:url(images/img02.jpg)"><span class="em">🥵</span><div class="yr">2022 + 2024</div><h3>Heatwaves</h3><p>North India mein temp ~50°C tak pahunchi. Mausam vibes nahi, health emergency hai.</p></article>
+    <article class="ev e2" style="--img:url(images/img03.jpg)"><span class="em">⛰️</span><div class="yr">Jul 2024</div><h3>Wayanad landslides</h3><p>Extreme baarish ke baad 200+ logon ki jaan gayi. Poore gaon beh gaye.</p></article>
+    <article class="ev e3" style="--img:url(images/img04.jpg)"><span class="em">🌊</span><div class="yr">2018</div><h3>Kerala floods</h3><p>Century ki sabse badi baadh. 400+ deaths aur lakhon log displaced.</p></article>
+    <article class="ev e4" style="--img:url(images/img05.jpg)"><span class="em">🏚️</span><div class="yr">Jan 2023</div><h3>Joshimath sinking</h3><p>Ghar aur sadkon mein daraarein. Himalaya mein fragile zameen par pressure.</p></article>
+    <article class="ev e5" style="--img:url(images/img06.jpg)"><span class="em">😶‍🌫️</span><div class="yr">Nov 2024</div><h3>Delhi ki zehreeli hawa</h3><p>AQI 450+ "severe" zone mein gaya. Schools band, saans lena mushkil.</p></article>
+    <article class="ev e6" style="--img:url(images/img07.jpg)"><span class="em">🧊</span><div class="yr">Oct 2023</div><h3>Sikkim glacial flood</h3><p>South Lhonak lake phata, Teesta mein tabahi. Glacier pighlne ka seedha asar.</p></article>
+  </div>
+  <p class="note">Figures approximate, official reports se verify kar lena.</p>
+</section>
+
+<section id="protest">
+  <h2>Log <span class="grad">sadak</span> par hain</h2>
+  <p class="sub">Jab COP30 mein duniya climate action discuss kar rahi thi, Delhi ke log saaf hawa ke liye India Gate pahunche.</p>
+  <figure class="pfig">
+    <img src="images/img09.jpg" alt="Delhi mein air pollution protest: 'Air Emergency: Jago Grahak Jago' placard ke saath protesters, police aur cameras" loading="lazy">
+    <figcaption>9 Nov 2025, India Gate / Kartavya Path, New Delhi. Placard: "Air Emergency: Jago Grahak Jago!"</figcaption>
+  </figure>
+  <div class="pstats">
+    <div><b>9 Nov 2025</b><span>COP30 (Belém, Brazil) ke opening ke saath hi protest</span></div>
+    <div><b>13x+</b><span>PM2.5, WHO ki daily limit se zyada, protest site par</span></div>
+    <div><b>~80–100</b><span>log detain kiye gaye, baad mein release</span></div>
+    <div><b>2 din baad</b><span>Delhi-NCR mein stricter anti-pollution curbs lage</span></div>
+  </div>
+  <div class="pgrid">
+    <div class="pcard"><h3>Kya hua</h3><p>Parents, bachche, students aur activists masks pehenkar aaye. Slogans the "I just want to breathe" aur "Smog se Azadi". Police ne kaha India Gate designated protest site nahi hai, aur kai logon ko buses mein le gaye.</p></div>
+    <div class="pcard"><h3>Kyun</h3><p>Har saal winter mein parali, vehicles, industry, construction aur kachra jalane ka dhuaan Delhi ko dhak leta hai. Ye wahi fossil fuel aur burning hai jo climate change bhi badhata hai. Saaf hawa aur climate action ek hi ladai hai.</p></div>
+    <div class="pcard"><h3>Tum kya kar sakte ho</h3><ul><li>Peaceful raho, aur permission wali jagah (jaise Jantar Mantar) par hi protest karo</li><li>Apne MLA/MP ko likho, petitions sign karo</li><li>Local AQI data share karo, awareness phailao</li><li>Climate strikes aur clean-air groups join karo</li></ul></div>
+  </div>
+  <p class="note">Numbers news reports (Down To Earth, Al Jazeera, Health Policy Watch, AP) se. Detentions ka number reports mein alag-alag hai.</p>
+</section>
+
+<section id="leaders">
+  <h2>Leaders, <span class="grad">clock chal rahi hai</span></h2>
+  <p class="sub">Climate Clock khud kehta hai ki uski Deadline aur Lifelines batati hain ki political leaders ko kitni tezi aur kitne bade level par act karna hoga. Toh dekhte hain kuch chune hue leaders ne kya promise kiya hai, aur clock ke hisaab se aage kya chahiye.</p>
+  <div class="asks">
+    <div><span>⏳</span><b>Deadline ~2029</b><small>1.5°C carbon budget khatam hone se pehle emissions tezi se girne chahiye</small></div>
+    <div><span>☀️</span><b>Renewables → 100%</b><small>Duniya ki energy jitni jaldi ho sake renewable se</small></div>
+    <div><span>🛢️</span><b>Fossil fuels phase-out</b><small>Coal, oil, gas se hatna, sirf "kam" karna kaafi nahi</small></div>
+    <div><span>🌳</span><b>30% protected by 2030</b><small>Zameen aur paani ka 30% protect karo (abhi ~18%)</small></div>
+  </div>
+  <div class="lgrid2">
+    <article class="ldr"><div class="lh"><span class="av">🇮🇳</span><div><h3>Narendra Modi</h3><small>Prime Minister, India</small></div></div>
+      <p class="k">Abhi ka promise</p><p>NDC 2035 (Apr 2026): GDP ki emissions intensity 2005 se 47% kam, ~60% bijli capacity non-fossil, net zero 2070.</p>
+      <p class="k">Gap</p><p>Climate Action Tracker ke hisaab se 60% target current policies se 2030 tak hi mil sakta hai, aur coal phase-out ka koi commitment nahi.</p>
+      <p class="k g">Clock ke hisaab se karo</p><ul><li>Clean-energy target 2035 se pehle raise karo</li><li>Naye coal plants par roadmap aur end date</li></ul></article>
+    <article class="ldr"><div class="lh"><span class="av">🏙️</span><div><h3>Rekha Gupta</h3><small>Chief Minister, Delhi</small></div></div>
+      <p class="k">Abhi ka haal</p><p>Har winter Delhi duniya ke sabse polluted capitals mein. Nov 2025 ke protests ke baad hi curbs tight hue.</p>
+      <p class="k">Gap</p><p>Emergency steps tab aate hain jab hawa already zehreeli ho chuki hoti hai.</p>
+      <p class="k g">Clock ke hisaab se karo</p><ul><li>Saal-bhar ka clean-air plan, sirf winter nahi</li><li>Zyada electric buses, metro last-mile, kachra jalana band</li><li>Transparent, real-time AQI data</li></ul></article>
+    <article class="ldr"><div class="lh"><span class="av">🌿</span><div><h3>Bhupender Yadav</h3><small>Union Environment Minister, India</small></div></div>
+      <p class="k">Abhi ka stand</p><p>June 2026 mein kaha ki fossil fuels "phase-down" hone chahiye, "phase-out" nahi. Developed nations se pehle net zero aur climate finance maangte hain.</p>
+      <p class="k">Gap</p><p>Climate Clock ka lifeline fossil fuels se poori tarah hatna hai.</p>
+      <p class="k g">Clock ke hisaab se karo</p><ul><li>Coal ke liye just-transition plan, workers ke saath</li><li>Forests aur wetlands protect karo, 30x30 target ki taraf</li></ul></article>
+    <article class="ldr"><div class="lh"><span class="av">🇨🇳</span><div><h3>Xi Jinping</h3><small>President, China (sabse bada emitter)</small></div></div>
+      <p class="k">Abhi ka promise</p><p>2035 tak emissions peak se 7–10% kam, wind + solar 2020 ka 6 guna, non-fossil 30%+ energy.</p>
+      <p class="k">Gap</p><p>Pehla absolute cut hai, par kai experts ne ise 1.5°C ke liye kaafi kam bataya.</p>
+      <p class="k g">Clock ke hisaab se karo</p><ul><li>2035 cut ko kaafi gehra karo</li><li>Coal power ka tez phase-out</li></ul></article>
+    <article class="ldr"><div class="lh"><span class="av">🇺🇸</span><div><h3>Donald Trump</h3><small>President, USA (sabse bada historical emitter)</small></div></div>
+      <p class="k">Abhi ka stand</p><p>USA ko Paris Agreement se doosri baar bahar nikala, fossil fuels ko push kiya.</p>
+      <p class="k">Gap</p><p>Climate Clock ke founders ke hisaab se is direction se duniya ka 2029 deadline miss karna lagbhag tay ho gaya hai.</p>
+      <p class="k g">Clock ke hisaab se karo</p><ul><li>Paris Agreement mein wapas aao</li><li>Historical emissions ki zimmedari, climate finance do</li></ul></article>
+    <article class="ldr"><div class="lh"><span class="av">🇪🇺</span><div><h3>Ursula von der Leyen</h3><small>President, European Commission</small></div></div>
+      <p class="k">Abhi ka promise</p><p>2035 tak 66–72% aur 2040 tak 90% emissions cut (1990 se), climate neutral 2050.</p>
+      <p class="k">Gap</p><p>2040 target mein flexibility aur foreign carbon credits ki chhoot di gayi.</p>
+      <p class="k g">Clock ke hisaab se karo</p><ul><li>Loopholes band, cuts ghar par hi karo</li><li>Global South ke liye zyada adaptation finance</li></ul></article>
+  </div>
+  <div class="lact"><p>Apne leaders ko tag karo, aur poocho: <b>"Climate Clock ke deadline se pehle aapka plan kya hai?"</b></p><a class="btn" href="https://climateclock.world/" target="_blank" rel="noopener">Climate Clock dekho</a></div>
+  <p class="note">Leaders alphabetical nahi, India se shuru karke duniya ke bade emitters tak chune gaye hain. Pledges official NDCs aur news reports se, Dec 2026 tak. Ye kisi party ka support ya virodh nahi, sirf clock ke saath comparison hai.</p>
+</section>
+
+<section class="split rev">
+  <div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Solar panels and a sprout under a green sun"><rect width="400" height="300" fill="#06231a"/><circle cx="90" cy="70" r="34" fill="#c8ff5a"/><path fill="#0d4a33" d="M0 230h400v70H0z"/><g fill="#1b7bff" stroke="#9fd0ff"><path d="M170 215l30-40h70l-30 40z"/><path d="M270 215l30-40h70l-30 40z"/></g><path d="M80 230v-60" stroke="#5dff8f" stroke-width="5"/><path d="M80 190c-30 0-40-20-40-30 30 0 40 10 40 30zM80 175c30 0 40-20 40-30-30 0-40 10-40 30z" fill="#5dff8f"/></svg></div>
+  <div><h2>Abhi bhi hope hai</h2><p class="sub">Solutions maujood hain. Ek example: duniya ki sirf ~18% land aur water protected hai, target 2030 tak 30%.</p>
+  <div class="lbar" role="img" aria-label="18 percent protected, target 30 percent"><i></i><b></b></div><p class="note">18% abhi, 30% target (climateclock.world)</p></div>
+</section>
+
+<section class="split">
+  <div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Neon clock"><rect width="400" height="300" fill="#000"/><circle cx="200" cy="150" r="90" fill="none" stroke="#5dff8f" stroke-width="6"/><path d="M200 150V90M200 150l40 25" stroke="#5dff8f" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="150" r="8" fill="#5dff8f"/></svg></div>
+  <div><h2>Time rehte act karo</h2><p class="sub">Pehle apna number jaano, phir ek chhota change choose karo. Har second count karta hai.</p><a class="btn" href="#calc">Calculator kholo</a></div>
+</section>
+
+<section id="calc">
+  <h2>Tumhara <span class="grad">carbon score</span></h2>
+  <p class="sub">Apne normal week ke hisaab se choose karo. Koi judgment nahi, sirf numbers.</p>
+  <div class="panel">
+    <div class="grp"><span class="q">🚦 Roz ka commute</span>
+      <div class="chips" id="mode" role="group" aria-label="Commute mode"></div>
+      <div class="row"><span>Kitne km roz</span><input type="range" id="km" min="0" max="80" value="12"><output>12</output></div></div>
+    <div class="grp"><span class="q">❄️ Ghar ki energy</span>
+      <div class="row"><span>AC ghante/din (garmi mein)</span><input type="range" id="ac" min="0" max="14" value="4"><output>4</output></div>
+      <div class="row"><span>Bijli units/month</span><input type="range" id="kwh" min="30" max="600" step="10" value="150"><output>150</output></div>
+      <div class="row"><span>LPG cylinder/saal</span><input type="range" id="lpg" min="0" max="14" value="6"><output>6</output></div></div>
+    <div class="grp"><span class="q">🍛 Khaana</span>
+      <div class="chips" id="diet" role="group" aria-label="Diet"></div>
+      <div class="row"><span>Zomato/Swiggy orders/week</span><input type="range" id="del" min="0" max="14" value="2"><output>2</output></div></div>
+    <div class="grp"><span class="q">✈️ Flights</span>
+      <div class="row"><span>Domestic round trips/saal</span><input type="range" id="dom" min="0" max="12" value="1"><output>1</output></div>
+      <div class="row"><span>International trips/saal</span><input type="range" id="intl" min="0" max="5" value="0"><output>0</output></div></div>
+    <div class="grp"><span class="q">🛍️ Shopping</span>
+      <div class="row"><span>Naye kapde/month</span><input type="range" id="cl" min="0" max="15" value="3"><output>3</output></div>
+      <div class="row"><span>Online parcels/month</span><input type="range" id="pk" min="0" max="25" value="5"><output>5</output></div></div>
+    <div class="acts"><button class="btn" id="go">Reveal my score 🔥</button></div>
+  </div>
+</section>
+
+<section id="res" aria-live="polite">
+  <div class="panel score">
+    <p class="note" style="font-size:14px;margin:0">Tumhara saalana footprint</p>
+    <div class="big"><span id="tot">0.0</span></div>
+    <div>tonnes CO₂ / saal</div>
+    <div class="tier" id="tier"></div>
+    <div class="cmp">
+      <div><b>2.2t</b><span>India ka average</span></div>
+      <div><b>4.7t</b><span>World average</span></div>
+      <div><b id="trees">0</b><span>ped chahiye offset ko</span></div>
+    </div>
+    <div class="bars" id="bars" style="text-align:left"></div>
+    <div class="tips" id="tips" style="text-align:left"></div>
+    <div class="story" id="story">
+      <div><p>my 2026 carbon score 🌍</p><h3 id="stier"></h3></div>
+      <div><div class="n"><span id="stot"></span>t</div><p>CO₂ per saal, India avg 2.2t</p></div>
+      <div><p id="stop"></p><p style="margin-top:8px;opacity:.85">Climate clock: <span id="syrs"></span> saal bache. Tumhara kitna? 👀</p></div>
+    </div>
+    <p class="note">Screenshot lo, Insta story pe daalo, friends ko tag karo.</p>
+    <div class="acts"><button class="btn" id="share">Share karo</button> <button class="btn ghost" id="again">Dobara try</button></div>
+    <p class="note" id="msg"></p>
+  </div>
+</section>
+</main>
+<main style="padding-bottom:0"><section class="split rev" id="within">
+  <div class="art"><img src="images/img08.jpg" alt="Acharya Prashant speaking at the Cambridge India Business Dialogue, Cambridge Union" loading="lazy"></div>
+  <div><h2>Sirf technology kaafi nahi</h2><p class="sub">Solar panels aur EVs zaroori hain, par climate crisis ki jad hamari aadatein, desires aur consumption hai. Jab tak hum apne andar nahi dekhenge ki hum kyun kharidte, jalate aur bhogte hain, tab tak bahar ke solutions adhoore rahenge. Self-introspection wahi missing piece hai.</p><p class="sub">Isse gehraai se jaanne ke liye join karo.</p><a class="btn" href="https://acharyaprashant.org/" target="_blank" rel="noopener">Join Acharya Prashant</a></div>
+</section></main>
+<section class="contact" id="contact">
+  <h2>Connect with me</h2>
+  <nav class="links" aria-label="Contact links">
+    <a href="https://www.linkedin.com/in/shaliniade/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/shal_inio/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=100092501141172" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://github.com/adeshalini8-maxlin" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://adeshalini8-max.github.io/shalini-portfolio/" target="_blank" rel="noopener">Portfolio</a>
+    <a href="https://acharyaprashant.org/ap-community/my-posts" target="_blank" rel="noopener">Acharya Prashant posts</a>
+  </nav>
+</section>
+<section class="src" id="sources">
+  <h2>Sources & credits</h2>
+  <h3>Climate Clock aur data</h3>
+  <ul>
+    <li>1.5°C carbon budget countdown (approx. July 2029) aur "18% land & water protected, target 30% by 2030": <a href="https://www.climateclock.world/" target="_blank" rel="noopener">climateclock.world</a>. Is page ka design bhi unse inspired hai.</li>
+  </ul>
+  <h3>Calculator ke numbers (approximate estimates)</h3>
+  <ul>
+    <li>India ka average ~2.2 t (2024, Our World in Data/EDGAR), world average ~4.7 t (approx.) CO₂ per person, ek ped ~21 kg CO₂/saal, India grid ~0.8 kg CO₂/kWh, LPG cylinder ≈ 43 kg CO₂, aur travel, khaane, flights ke factors commonly cited estimates par based hain, exact measurements nahi.</li>
+    <li>Exact values ke liye in se match karo: CEA CO₂ Baseline Database (grid factor), Our World in Data aur Global Carbon Project (per-person emissions), IPCC (emission factors).</li>
+  </ul>
+  <h3>Lifelines (India ka live data)</h3>
+  <ul>
+    <li>CO₂ emissions: Worldometers (IEA/EDGAR) aur Our World in Data. Women workforce: PLFS (MoSPI) via Ministry of Labour. Paani: Central Water Commission via Ministry of Jal Shakti. Non-fossil capacity: MNRE, Ministry of Power aur PIB. Har graph ke neeche exact links hain.</li>
+  </ul>
+  <h3>India ke climate events</h3>
+  <ul>
+    <li>Heatwave, Wayanad, Kerala floods, Joshimath, Delhi AQI aur Sikkim ke numbers news reports se approximate liye gaye hain. Official reports: IMD (mausam), NDMA (disasters), CPCB (air quality), GSI (landslides/glaciers).</li>
+  </ul>
+  <h3>Delhi clean-air protest (Nov 2025)</h3>
+  <ul>
+    <li><a href="https://www.downtoearth.org.in/air/delhi-witnesses-public-protest-over-worsening-air-pollution" target="_blank" rel="noopener">Down To Earth</a>, <a href="https://www.aljazeera.com/news/2025/11/10/protesters-call-for-action-as-pollution-suffocates-new-delhi" target="_blank" rel="noopener">Al Jazeera</a>, <a href="https://healthpolicy-watch.news/delhi-police-crackdown-on-largest-air-pollution-protest-since-pandemic/" target="_blank" rel="noopener">Health Policy Watch</a>, <a href="https://www.aol.com/news/delhi-tightens-anti-pollution-curbs-111312736.html" target="_blank" rel="noopener">AP (curbs after protest)</a>.</li>
+  </ul>
+  <h3>Leaders aur pledges</h3>
+  <ul>
+    <li>Climate Clock ka role aur lifelines: <a href="https://climateclock.world/timeline" target="_blank" rel="noopener">climateclock.world/timeline</a>, <a href="https://climateclock.world/renewable-energy" target="_blank" rel="noopener">renewable energy lifeline</a>, <a href="https://portside.org/2026-07-22/trump-denies-and-delays-world-races-meet-climate-clock-deadline" target="_blank" rel="noopener">Climate Clock founders (Jul 2026)</a>.</li>
+    <li>India NDC 2031-35: <a href="https://unfccc.int/node/656817" target="_blank" rel="noopener">UNFCCC</a>, <a href="https://climateactiontracker.org/countries/india/2035-ndc/" target="_blank" rel="noopener">Climate Action Tracker</a>. Bhupender Yadav ka "phase-down" bayaan: <a href="https://www.businesstoday.in/magazine/interview/story/fossil-fuels-should-be-phased-down-rather-than-phased-out-says-environment-minister-bhupender-yadav-539100-2026-06-25" target="_blank" rel="noopener">Business Today</a>.</li>
+    <li>China 2035 NDC aur US Paris withdrawal: <a href="https://www.carbonbrief.org/qa-what-does-chinas-new-paris-agreement-pledge-mean-for-climate-action/" target="_blank" rel="noopener">Carbon Brief</a>, <a href="https://www.cfr.org/article/chinas-latest-climate-pledges-fall-short-whats-needed-cop30" target="_blank" rel="noopener">CFR</a>. EU targets: <a href="https://www.brusselstimes.com/2404403/eu-sets-2040-goal-to-cut-emissions-by-90-amid-growing-urgency" target="_blank" rel="noopener">Brussels Times</a>, <a href="https://www.eenews.net/articles/von-der-leyen-tries-to-appease-eu-climate-target-skeptics" target="_blank" rel="noopener">E&amp;E News</a>.</li>
+  </ul>
+  <h3>Photos</h3>
+  <ul>
+    <li>Wayanad hills, Kerala flood 2018, Delhi smog aur Joshimath ropeway: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> contributors, apne-apne licence ke saath.</li>
+    <li>Delhi land surface temperature map (5 May 2022): ECOSTRESS mission data.</li>
+    <li>Baaki photos (hero, glacier, Acharya Prashant event): public aur personal sources se.</li>
+    <li>India Gate protest photo: news report (The Pulse) se, user dwara diya gaya.</li>
+  </ul>
+</section>
+<footer>Photos via Wikimedia Commons and other public sources. Estimates hain, exact science nahi. India grid ~0.8 kg CO₂/kWh, 14.2 kg LPG cylinder ≈ 43 kg CO₂. Made for climate awareness 🌱</footer>
+
+<script src="js/calculator.js"></script>
+<script src="js/lifelines.js"></script>
+</body>
+</html>
