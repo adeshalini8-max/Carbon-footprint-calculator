@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Climate Action Dashboard | Kitna Jal Rahi Hai Duniya?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Student, Environment Activist, Government Employee, Teacher ya koi aur: apna role chuno aur jaano tum apni jagah se climate ke liye kya kar sakte ho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#fff;--mut:#a3a3a3;--acc:#5dff8f;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.12);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1.5px solid var(--line);margin-bottom:30px;flex-wrap:wrap}
+.top a{color:var(--mut);text-decoration:none;font-size:14px}
+.top a:hover{color:var(--acc)}
+.mini{font:800 14px 'Bricolage Grotesque',sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.mini span{color:var(--mut);font:400 12px 'DM Sans'}
+.acc{color:var(--acc)}
+.sub{color:var(--mut);max-width:620px;margin:10px 0 26px}
+h1{font-size:clamp(44px,9vw,88px)}
+h2{font-size:clamp(28px,5vw,42px);margin-bottom:6px}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 16px 'DM Sans',sans-serif;color:#0a1a0f;background:var(--acc);padding:13px 24px;border-radius:99px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* role grid */
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.role{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s,transform .15s,background .15s}
+.role:hover{border-color:var(--acc);transform:translateY(-3px)}
+.role[aria-pressed=true]{border-color:var(--acc);background:rgba(93,255,143,.08)}
+.role .ic{font-size:38px}
+.role h3{font-size:clamp(24px,4vw,32px);margin-top:12px}
+.role p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.role.other{grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center;gap:16px;justify-content:flex-start}
+.role.other h3{margin:0}
+.panel{border:1.5px solid var(--line);background:var(--card);border-radius:24px;padding:clamp(18px,4vw,30px);margin-top:18px}
+label.f{display:block;font-weight:700;margin:0 0 8px}
+input[type=text]{width:100%;max-width:420px;font:500 16px 'DM Sans';color:var(--ink);background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.q{margin:20px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px 'DM Sans';color:var(--ink);background:rgba(255,255,255,.06);border:1.5px solid var(--line);padding:9px 15px;border-radius:99px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0a1a0f}
+.hint{font-size:12.5px;color:var(--mut);margin-top:14px}
+/* dashboard */
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.badge{display:inline-block;border:1.5px solid var(--acc);color:var(--acc);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+.stat{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:16px}
+.stat b{display:block;font:400 34px/1 Anton,sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mut)}
+.prog{height:10px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .6s}
+.coach{border:1.5px solid var(--acc);background:rgba(93,255,143,.06);border-radius:22px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.coach .av{flex:0 0 46px;height:46px;border-radius:50%;background:var(--acc);color:#0a1a0f;display:grid;place-items:center;font-size:22px}
+.coach p{margin:0}
+.coach small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
+.tabs{display:flex;gap:8px;margin:30px 0 16px;flex-wrap:wrap}
+.tabs button{font:700 15px 'DM Sans';color:var(--ink);background:transparent;border:1.5px solid var(--line);padding:10px 18px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.rec{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,opacity .2s}
+.rec.done{opacity:.55}
+.rec.done h3{text-decoration:line-through}
+.rec .tg{display:flex;gap:6px;flex-wrap:wrap}
+.rec .tg span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mut)}
+.rec .tg .hi{background:rgba(93,255,143,.15);color:var(--acc)}
+.rec .tg .fit{background:#fff;color:#000}
+.rec h3{font-size:22px;line-height:1.08}
+.rec p{margin:0;font-size:14px;color:#d6d6d6}
+.rec .row{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.rec a.go{font-size:13.5px;color:var(--acc)}
+.share{margin-top:34px}
+.msg{white-space:pre-wrap;background:#0b0b0b;border:1.5px solid var(--line);border-radius:16px;padding:16px;font-size:14.5px;margin:10px 0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.toast{font-size:13px;color:var(--acc);min-height:18px;margin-top:8px}
+.foot{color:var(--mut);font-size:12.5px;margin-top:40px;border-top:1.5px solid var(--line);padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:640px){.roles{grid-template-columns:1fr}.role{min-height:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="index.html">← Kitna Jal Rahi Hai Duniya?</a>
+    <div class="mini" aria-label="Climate Clock"><span>🕰️ 1.5°C budget khatam hone mein </span><span id="mclk" class="mini">…</span></div>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="login">
+    <h1>Who are <span class="acc">you?</span></h1>
+    <p class="sub">Apna role chuno. Har role ke paas climate ke liye alag taaqat hai. Hum tumhe bataenge ki <b>tum apni jagah se</b> kya kar sakte ho.</p>
+    <div class="roles" id="roles" role="group" aria-label="Role chuno"></div>
+
+    <div class="panel" id="form" hidden>
+      <label class="f" for="nm">Tumhara naam</label>
+      <input type="text" id="nm" maxlength="40" placeholder="Jaise: Shalini" autocomplete="given-name">
+      <div id="qs"></div>
+      <div style="margin-top:22px"><button class="btn" id="enter" disabled>Mera dashboard kholo →</button></div>
+      <p class="hint">Ye login sirf tumhare browser mein save hota hai. Koi password nahi, koi data kisi server par nahi jaata.</p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dash" hidden>
+    <div class="dhead">
+      <div><span class="badge" id="dbadge"></span><h1 id="dhi"></h1></div>
+      <button class="btn ghost" id="logout">Role badlo / Logout</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="sdays">0</b><span>din bache 1.5°C deadline (~Jul 2029) tak</span></div>
+      <div class="stat"><b id="sdone">0/0</b><span>tumhare kaam poore hue</span><div class="prog"><i id="sprog"></i></div></div>
+      <div class="stat"><b id="sreach">0</b><span id="sreachl">logon tak pahunch sakte ho</span></div>
+    </div>
+
+    <div class="coach" aria-live="polite"><div class="av" aria-hidden="true">🌱</div><div><p id="cnote"></p><small>Climate Coach tumhare role aur jawabon ke hisaab se kaam chunta hai. Ye ek rule-based guide hai, live AI model nahi.</small></div></div>
+
+    <div class="tabs" role="tablist" aria-label="Kab karna hai">
+      <button role="tab" data-w="today" aria-selected="true">⚡ Aaj hi karo</button>
+      <button role="tab" data-w="month" aria-selected="false">📅 Is mahine</button>
+      <button role="tab" data-w="big" aria-selected="false">🚀 Bada impact</button>
+    </div>
+    <div class="recs" id="recs" role="tabpanel"></div>
+
+    <div class="share">
+      <h2>Aage <span class="acc">phailao</span></h2>
+      <p class="sub" style="margin-bottom:0">Tumhare role ke liye ready message. Copy karo ya seedha WhatsApp par bhejo.</p>
+      <div class="msg" id="smsg"></div>
+      <div class="acts"><button class="btn" id="copy">Copy karo</button><a class="btn ghost" id="wa" target="_blank" rel="noopener">WhatsApp par bhejo</a><a class="btn ghost" href="index.html#calc">Apna carbon score nikalo</a></div>
+      <p class="toast" id="toast"></p>
+    </div>
+  </section>
+
+  <p class="foot">Suggestions general guidance hain. Protest ya public action se pehle local niyam aur permission check karo. Deadline: <a href="https://climateclock.world" target="_blank" rel="noopener" style="color:var(--acc)">climateclock.world</a>.</p>
+</div>
+
+<script>
+(function(){
+var DEAD=new Date('2029-07-22T00:00:00Z');
+function $(i){return document.getElementById(i)}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function unstore(k){try{localStorage.removeItem(k)}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- ROLE DATA ----------
+ rec: t=title, d=detail, w=today|month|big, i=impact 1-3, only={qkey:[values]} (show only if match), fit={qkey:[values]} (extra boost), a=link */
+var R={
+student:{ic:'🎒',t:'Student',p:'School ya college: tumhari awaaz aur tumhare dost sabse bada network hain.',reach:40,
+ q:[{k:'lvl',l:'Kahan padhte ho?',o:['School','College','Coaching / Other']},{k:'tm',l:'Hafte mein kitna time de sakte ho?',o:['1 ghanta','2–5 ghante','5+ ghante']}],
+ recs:[
+  {t:'Apna carbon score nikalo',d:'2 minute ka calculator. Apna number jaano, phir dosto ko challenge karo.',w:'today',i:1,a:'index.html#calc'},
+  {t:'Climate Clock story par daalo',d:'Clock ka screenshot #ActInTime ke saath. Ek story 100+ logon tak pahunchti hai.',w:'today',i:1},
+  {t:'Ek din, zero plastic bottle',d:'Apni bottle le jao. Canteen mein dosto ko bhi bolo.',w:'today',i:1},
+  {t:'Eco-club join ya start karo',d:'4–5 dost kaafi hain. Teacher ko mentor banao, har mahine ek activity.',w:'month',i:2,fit:{lvl:['School','College']}},
+  {t:'Campus waste audit',d:'Ek din ka kachra gino: plastic, khaana, paper. Result principal ko dikhao, solution ke saath.',w:'month',i:2,only:{tm:['2–5 ghante','5+ ghante']}},
+  {t:'Ghar ka bijli bill 10% kam',d:'AC 24–26°C, standby off, LED. Agle bill mein farak family ko dikhao.',w:'month',i:2},
+  {t:'Ek hafta cycle / bus / metro',d:'Bike ya cab ki jagah. Apne km aur bachaya CO₂ note karo.',w:'month',i:2},
+  {t:'Zero-waste college fest',d:'Steel glasses, segregation bins, digital passes. Fest committee ko proposal do.',w:'big',i:3,only:{lvl:['College']}},
+  {t:'Climate science project / hackathon',d:'Local AQI ya heat data par project banao. Science fair ya online submit karo.',w:'big',i:3,fit:{tm:['5+ ghante']}},
+  {t:'MLA ko class ki taraf se letter',d:'Saaf hawa, bus, ped par 3 maangein. 30+ signatures ke saath bhejo.',w:'big',i:3},
+  {t:'Youth climate movement join karo',d:'Fridays for Future India jaise groups. Online events se shuru karo.',w:'big',i:2,only:{tm:['2–5 ghante','5+ ghante']}}
+ ],
+ msg:function(n){return 'Main '+n+', ek student. Climate Clock ke hisaab se 1.5°C budget khatam hone mein ~'+yrs()+' saal bache hain. Maine apna carbon score nikala, tum bhi nikalo aur mere saath eco-challenge lo! #ActInTime'}},
+
+activist:{ic:'✊',t:'Environment Activist',p:'Tum logon ko jodte ho. Data, campaign aur pressure se system badalta hai.',reach:500,
+ q:[{k:'fc',l:'Tumhara main focus?',o:['Air pollution','Paani / nadi','Jungle / ped','Kachra / plastic']},{k:'sc',l:'Kitne bade level par kaam karte ho?',o:['Local / ward','State','National / online']}],
+ recs:[
+  {t:'Har claim ke saath data',d:'CPCB, IMD, Climate Clock ke numbers post karo. Data wale post zyada share hote hain aur kam trolling.',w:'today',i:1},
+  {t:'Safe aur legal raho',d:'Protest se pehle permission lo, video aur documents rakho, ek legal contact ready rakho.',w:'today',i:2},
+  {t:'Ward mein AQI monitoring',d:'Low-cost sensors se gali-level data. Weekly report RWA aur media ko.',w:'month',i:3,only:{fc:['Air pollution']}},
+  {t:'Clean-air rally plan karo',d:'Jantar Mantar jaise permitted site par. Parents aur doctors ko saath lo, clear 3 maangein rakho.',w:'month',i:3,only:{fc:['Air pollution']}},
+  {t:'Nadi / jheel cleanup + testing',d:'Cleanup ke saath paani ka sample test karo. Before–after photos se authorities par pressure.',w:'month',i:2,only:{fc:['Paani / nadi']}},
+  {t:'Native ped, survival tracking',d:'Sirf lagana nahi, 1 saal tak bachana. Har ped ka geo-tag aur monthly photo.',w:'month',i:2,only:{fc:['Jungle / ped']}},
+  {t:'Society segregation drive',d:'Geela-sookha alag, composting pit, kabadiwala tie-up. 1 society se shuru.',w:'month',i:2,only:{fc:['Kachra / plastic']}},
+  {t:'RTI file karo',d:'City ka clean-air / climate fund kahan kharch hua? Jawab ko campaign ka base banao.',w:'month',i:3},
+  {t:'Schools aur colleges mein workshops',d:'Teachers ke saath milkar. Students sabse tez ambassadors bante hain.',w:'month',i:2},
+  {t:'Public hearings mein objection',d:'EIA / master plan hearings mein likhit objections file karo, logon ko saath lao.',w:'big',i:3,fit:{sc:['Local / ward','State']}},
+  {t:'Leaders ko Climate Clock ke saath tag karo',d:'"Deadline se pehle aapka plan?" Ek coordinated online campaign chalao.',w:'big',i:3,fit:{sc:['National / online']}},
+  {t:'Coalition banao',d:'RWAs, doctors, farmers, students ko ek platform par lao. Ek awaaz zyada asar karti hai.',w:'big',i:3}
+ ],
+ msg:function(n){return 'Main '+n+', environment activist. 1.5°C deadline mein ~'+yrs()+' saal bache hain. Saaf hawa aur climate action ek hi ladai hai. Hamare next campaign se judo, sab peaceful aur legal. #ActInTime'}},
+
+govt:{ic:'🏛️',t:'Government Employee',p:'Tumhare ek file, ek proposal, ek order se hazaron logon par asar padta hai.',reach:5000,
+ q:[{k:'dp',l:'Tumhara department?',o:['Office / Admin','Transport / Urban','Energy / Power','Education / Health','Other']},{k:'lv',l:'Tumhara level?',o:['Junior','Mid','Senior']}],
+ recs:[
+  {t:'Office AC 24–26°C',d:'Lights aur AC lunch / shaam ko off. Ek notice lagao, sab follow karenge.',w:'today',i:1},
+  {t:'E-office, kam print',d:'Files digital, double-side print default. Paper aur bijli dono bachenge.',w:'today',i:1},
+  {t:'Carpool ya public transport',d:'Office tak hafte mein 2 din. Colleagues ka group banao.',w:'today',i:1},
+  {t:'Green procurement',d:'LED, 5-star appliances, local supplies. Agli purchase file mein ye clause jodo.',w:'month',i:2},
+  {t:'Rooftop solar proposal',d:'Office building ke liye feasibility note. PM Surya Ghar jaise schemes ki jaankari logon tak bhi pahunchao.',w:'month',i:3},
+  {t:'Mission LiFE activities',d:'Office mein LiFE pledge aur monthly green day. Records rakho.',w:'month',i:1},
+  {t:'Electric bus, cycle lane, footpath',d:'Agle urban plan mein walk-cycle-bus ko pehli priority do.',w:'month',i:3,only:{dp:['Transport / Urban']}},
+  {t:'Renewable aur storage tenders tez karo',d:'Clearances ki deadline tracking. Coal par naye dependence se pehle alternatives dekho.',w:'month',i:3,only:{dp:['Energy / Power']}},
+  {t:'Heat action plan: schools aur hospitals',d:'Paani, chhaon, timing change, heat-stroke protocol garmi se pehle ready.',w:'month',i:3,only:{dp:['Education / Health']}},
+  {t:'Department ka climate plan',d:'Har saal emissions, bijli, paani ka data aur ek reduction target.',w:'big',i:3,only:{lv:['Mid','Senior']}},
+  {t:'Citizen data public karo',d:'AQI, paani, kachra ka data open dashboard par. Bharosa aur bhaagidaari badhti hai.',w:'big',i:3,fit:{lv:['Senior']}},
+  {t:'Ideas upar bhejo',d:'Junior ho to bhi suggestion scheme mein green idea submit karo. Ek note bhi policy ban sakta hai.',w:'big',i:2,only:{lv:['Junior']}}
+ ],
+ msg:function(n){return 'Main '+n+', government employee. 1.5°C deadline mein ~'+yrs()+' saal bache hain. Hamare office mein green procurement, solar aur e-office shuru karte hain. Chhote order, bada asar. #ActInTime'}},
+
+teacher:{ic:'📚',t:'Teacher',p:'Tum har saal sau-do sau naye climate leaders banate ho, aur unke parents tak bhi pahunchte ho.',reach:200,
+ q:[{k:'gr',l:'Kaun si class padhate ho?',o:['Primary','Secondary','College']},{k:'sb',l:'Tumhara subject?',o:['Science','Social / Languages','Other']}],
+ recs:[
+  {t:'Class mein 5 minute Climate Clock',d:'Live countdown dikhao aur poocho: "Ye kyun ghat raha hai?" Baat apne aap shuru hogi.',w:'today',i:2,a:'index.html'},
+  {t:'Calculator class activity',d:'Students apna carbon score nikalein, phir sabse aasan change chunein. Kisi ko shame nahi karna.',w:'today',i:2,a:'index.html#calc',only:{gr:['Secondary','College']}},
+  {t:'Story aur drawing: "Meri saaf hawa"',d:'Chhote bachche ghar ja kar parents ko apni drawing samjhaayein.',w:'today',i:2,only:{gr:['Primary']}},
+  {t:'Greenhouse jar experiment',d:'Do jar, ek thermometer, dhoop. Climate science haath se samajh aati hai.',w:'month',i:2,only:{sb:['Science']},fit:{gr:['Primary','Secondary']}},
+  {t:'Climate debate, essay, kavita',d:'Hindi aur English dono mein. Best entries ko school social media par daalo.',w:'month',i:2,only:{sb:['Social / Languages']}},
+  {t:'Local data research project',d:'Students apne shehar ka AQI / garmi ka data analyse karein aur report municipality ko bhejein.',w:'month',i:3,only:{gr:['College']}},
+  {t:'Eco-club mentor bano',d:'Student leaders chuno, har mahine ek activity. Tum guide karo, woh lead karein.',w:'month',i:2},
+  {t:'Duniya bhar ki class se judo',d:'Doosre desh ke school ke saath video exchange: "Tumhare yahan climate kaisa badal raha hai?"',w:'month',i:3},
+  {t:'Apne lessons online share karo',d:'YouTube / Insta par free climate lessons. Duniya ke teachers use kar sakte hain, tumhari pahunch class se bahut aage.',w:'big',i:3},
+  {t:'Parents ke saath climate pledge',d:'PTM mein 3 ghar ke kaam: bijli, kachra, transport. Bachche follow-up karein.',w:'big',i:3,fit:{gr:['Primary','Secondary']}},
+  {t:'Green campus plan',d:'Rainwater, solar, no-plastic canteen. Students ki team ke saath management ko proposal.',w:'big',i:3}
+ ],
+ msg:function(n){return 'Main '+n+', ek teacher. 1.5°C deadline mein ~'+yrs()+' saal bache hain. Har teacher apni class ko climate ke liye taiyar kare toh hum ek poori generation badal sakte hain. Is hafte apni class mein Climate Clock dikhao! #ActInTime'}},
+
+other:{ic:'🙋',t:'Others',p:'Business, naukri, ghar ya hospital: har jagah se kuch kiya ja sakta hai.',reach:30,
+ q:[{k:'pr',l:'Tum kya karte ho?',o:['Business owner','Private job','Homemaker','Doctor / Health','Other']},{k:'hm',l:'Kahan rehte ho?',o:['Bada shehar','Chhota shehar','Gaon']}],
+ recs:[
+  {t:'Apna carbon score nikalo',d:'Pehle number, phir plan. 2 minute lagenge.',w:'today',i:1,a:'index.html#calc'},
+  {t:'Standby off, AC 24–26°C',d:'Aaj se. Har mahine bill mein farak dikhega.',w:'today',i:1},
+  {t:'Ghar mein geela-sookha alag',d:'Do dabbe, bas. Geele se compost banao.',w:'month',i:2},
+  {t:'Hafte mein 1–2 din plant-based',d:'Khaane ka footprint kam karne ka sabse aasan tareeka.',w:'month',i:2},
+  {t:'Kitchen smart karo',d:'Pressure cooker, dhakkan lagakar pakao, induction / solar cooker try karo.',w:'month',i:2,only:{pr:['Homemaker']}},
+  {t:'Mohalle ka women / RWA group',d:'Ek WhatsApp group: kachra, paani, ped par monthly ek kaam.',w:'month',i:3,only:{pr:['Homemaker']}},
+  {t:'Business energy audit',d:'Bijli ka bill dekho, LED, efficient motors, rooftop solar ka quote lo.',w:'month',i:3,only:{pr:['Business owner']}},
+  {t:'Plastic-free packaging',d:'Paper / cloth packaging, customer ko "no bag" discount.',w:'month',i:2,only:{pr:['Business owner']}},
+  {t:'Office green team',d:'Carpool group, kam print, AC policy. HR ko proposal do.',w:'month',i:2,only:{pr:['Private job']}},
+  {t:'Patients ko heat aur hawa ki salah',d:'Garmi aur pollution mein bachchon / buzurgon ka dhyan. Clinic waste sahi tarah dispose.',w:'month',i:3,only:{pr:['Doctor / Health']}},
+  {t:'Paani bachao, baarish ka paani jama karo',d:'Rainwater harvesting ya simple tank. Gaon mein talab ki safai mein haath batao.',w:'big',i:3,fit:{hm:['Chhota shehar','Gaon']}},
+  {t:'Rooftop solar lagwao',d:'Subsidy schemes check karo. Bijli bill aur emissions dono kam.',w:'big',i:3,only:{pr:['Business owner','Homemaker','Other','Private job','Doctor / Health']}},
+  {t:'Leaders se climate ka sawal poocho',d:'Vote se pehle: "Saaf hawa aur garmi ke liye aapka plan?"',w:'big',i:2}
+ ],
+ msg:function(n){return 'Main '+n+'. Climate Clock ke hisaab se 1.5°C deadline mein ~'+yrs()+' saal bache hain. Maine apna carbon score nikala aur chhote badlav shuru kiye. Tum bhi karo! #ActInTime'}}
+};
+var ORDER=['student','activist','govt','teacher','other'];
+
+function yrs(){return Math.max(0,(DEAD-new Date())/31536000000).toFixed(1)}
+function tick(){var s=Math.max(0,Math.floor((DEAD-new Date())/1000)),d=Math.floor(s/86400),y=Math.floor(d/365);
+ $('mclk').textContent=y+' saal '+(d%365)+' din '+String(Math.floor(s%86400/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ if($('sdays'))$('sdays').textContent=d.toLocaleString('en-IN');}
+tick();setInterval(tick,1000);
+
+/* ---------- LOGIN ---------- */
+var sel=null,ans={};
+var rg=$('roles');
+ORDER.forEach(function(k){var r=R[k],b=document.createElement('button');
+ b.className='role'+(k==='other'?' other':'');b.setAttribute('aria-pressed','false');b.dataset.k=k;
+ b.innerHTML='<span class="ic" aria-hidden="true">'+r.ic+'</span><div><h3>'+r.t+'</h3><p>'+r.p+'</p></div>';
+ b.onclick=function(){pick(k)};rg.appendChild(b);});
+function pick(k){sel=k;ans={};
+ [].forEach.call(rg.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+ var h='';R[k].q.forEach(function(q){h+='<div class="q"><label class="f">'+q.l+'</label><div class="chips" data-q="'+q.k+'">'+q.o.map(function(o){return '<button type="button" aria-pressed="false">'+o+'</button>'}).join('')+'</div></div>'});
+ $('qs').innerHTML=h;$('form').hidden=false;
+ [].forEach.call($('qs').querySelectorAll('.chips'),function(c){c.onclick=function(e){if(e.target.tagName!=='BUTTON')return;
+  [].forEach.call(c.children,function(x){x.setAttribute('aria-pressed',x===e.target)});ans[c.dataset.q]=e.target.textContent;valid();}});
+ valid();$('form').scrollIntoView({block:'nearest'});setTimeout(function(){$('nm').focus()},250);}
+function valid(){$('enter').disabled=!(sel&&$('nm').value.trim()&&R[sel].q.every(function(q){return ans[q.k]}))}
+$('nm').oninput=valid;
+$('nm').onkeydown=function(e){if(e.key==='Enter'&&!$('enter').disabled)$('enter').click()};
+$('enter').onclick=function(){var p={role:sel,name:$('nm').value.trim(),ans:ans};store('kjd_profile',p);show(p)};
+
+/* ---------- DASHBOARD ---------- */
+var prof=null,tab='today';
+function picked(p){var r=R[p.role],out=[];
+ r.recs.forEach(function(x,ix){
+  if(x.only&&!Object.keys(x.only).every(function(k){return x.only[k].indexOf(p.ans[k])>-1}))return;
+  var fit=!!(x.only||(x.fit&&Object.keys(x.fit).some(function(k){return x.fit[k].indexOf(p.ans[k])>-1})));
+  out.push({x:x,id:p.role+'_'+ix,fit:fit,s:x.i+(fit?2:0)});});
+ return out.sort(function(a,b){return b.s-a.s});}
+function doneSet(){return store('kjd_done')||{}}
+function show(p){prof=p;var r=R[p.role];
+ $('login').hidden=true;$('dash').hidden=false;
+ $('dbadge').textContent=r.ic+' '+r.t;
+ $('dhi').innerHTML='Namaste, <span class="acc">'+esc(p.name)+'</span>';
+ var all=picked(p),vals=r.q.map(function(q){return p.ans[q.k]}).join(', ');
+ var top=all.filter(function(o){return o.fit})[0]||all[0];
+ $('cnote').innerHTML='<b>'+esc(p.name)+'</b>, tum '+r.t.toLowerCase()+' ho ('+esc(vals)+'). Tumhare liye <b>'+all.length+' kaam</b> chune hain. Shuruaat ke liye sabse best: <b>“'+top.x.t+'”</b>. '+r.p;
+ $('sreach').textContent=r.reach.toLocaleString('en-IN')+'+';
+ var m=r.msg(p.name);$('smsg').textContent=m;$('wa').href='https://wa.me/?text='+encodeURIComponent(m);
+ tab='today';[].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',x.dataset.w==='today')});
+ render();window.scrollTo(0,0);}
+function render(){var all=picked(prof),ds=doneSet(),list=all.filter(function(o){return o.x.w===tab});
+ $('recs').innerHTML=list.length?list.map(function(o){var x=o.x,d=!!ds[o.id];
+  return '<article class="rec'+(d?' done':'')+'"><div class="tg">'+(o.fit?'<span class="fit">Tumhare liye</span>':'')+'<span class="'+(x.i===3?'hi':'')+'">Impact: '+['','Chhota','Achha','Bada'][x.i]+'</span></div><h3>'+x.t+'</h3><p>'+x.d+'</p><div class="row"><label class="chk"><input type="checkbox" data-id="'+o.id+'"'+(d?' checked':'')+'> Ho gaya</label>'+(x.a?'<a class="go" href="'+x.a+'">Kholo →</a>':'')+'</div></article>'}).join(''):'<p class="sub">Is tab mein abhi kuch nahi. Doosra tab dekho.</p>';
+ var n=all.filter(function(o){return ds[o.id]}).length;
+ $('sdone').textContent=n+'/'+all.length;$('sprog').style.width=(all.length?n/all.length*100:0)+'%';}
+$('recs').onchange=function(e){if(!e.target.dataset.id)return;var ds=doneSet();
+ if(e.target.checked)ds[e.target.dataset.id]=1;else delete ds[e.target.dataset.id];store('kjd_done',ds);render();
+ if(e.target.checked)toast('Shabaash! 🌱 Ek kaam aur pura.');};
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab=b.dataset.w;
+ [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',x===b)});render();}});
+function toast(t){$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(function(){$('toast').textContent=''},2500)}
+$('copy').onclick=function(){var t=$('smsg').textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Copy ho gaya!')},function(){toast('Copy nahi hua, text select karke copy karo.')})};
+$('logout').onclick=function(){unstore('kjd_profile');prof=null;sel=null;$('dash').hidden=true;$('login').hidden=false;$('form').hidden=true;$('nm').value='';
+ [].forEach.call(rg.children,function(b){b.setAttribute('aria-pressed','false')});window.scrollTo(0,0)};
+
+var saved=store('kjd_profile');if(saved&&R[saved.role])show(saved);
+})();
+</script>
+</body>
+</html>
